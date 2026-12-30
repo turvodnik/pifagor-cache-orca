@@ -8,7 +8,7 @@ speak('ru')
 
 test('строка показывает состояние, время, режим и проценты', () => {
   const warm = describe(view(), NOW)
-  assert.equal(warm.text, '▰▰▰▰▱ греет · 42 мин · Авто · кэш 96%')
+  assert.equal(warm.text, '■■■■□ греет · 42 мин · Авто · кэш 96%')
   assert.equal(warm.tone, 'success')
   assert.match(warm.tooltip, /Следующий пинг в 12:34/)
   assert.equal(describe(view({ prefs: { ...prefs, time: false, details: false, shares: [], design: 'mini' } }), NOW).text, 'греет')
@@ -24,7 +24,7 @@ test('цвет предупреждает, только когда прогре�
 })
 
 test('остывший, пустой, пропавший и чужой по версии чат различаются', () => {
-  assert.match(describe(view({ expiresAt: NOW - 1, isGuarded: false }), NOW).text, /^▱▱▱▱▱ не греет · остыл/)
+  assert.match(describe(view({ expiresAt: NOW - 1, isGuarded: false }), NOW).text, /^□□□□□ не греет · остыл/)
   assert.match(describe(view({ expiresAt: 0, isGuarded: false, usage: null }), NOW).text, /кэша пока нет/)
   assert.equal(linkOf(view(), NOW + 149_000), 'ok')
   assert.equal(linkOf(view(), NOW + 151_000), 'asleep')
@@ -47,7 +47,7 @@ test('спящий чат никогда не греет, но кэш у нег�
 
 test('при остывшем кэше «греет» не пишется, хотя мод ещё на посту', () => {
   const cold = describe(view({ expiresAt: NOW }), NOW)
-  assert.match(cold.text, /^▱▱▱▱▱ не греет · остыл/)
+  assert.match(cold.text, /^□□□□□ не греет · остыл/)
   assert.match(cold.tooltip, /сейчас не греет/)
   assert.equal(cold.tone, 'neutral')
 })
@@ -127,7 +127,7 @@ test('имя чата в строке короткое, составные зн�
 
 test('имя стоит перед любым состоянием, вся строка не длиннее 64', () => {
   const all = { ...prefs, shares: ['read', 'written', 'fresh'] }
-  assert.equal(describe(view(), NOW, 'Чат').text, '«Чат» ▰▰▰▰▱ греет · 42 мин · Авто · кэш 96%')
+  assert.equal(describe(view(), NOW, 'Чат').text, '«Чат» ■■■■□ греет · 42 мин · Авто · кэш 96%')
   assert.equal(describe(view({ at: NOW - 5 * MIN }), NOW, 'Чат').text, '«Чат» чат спит · кэш до 12:42')
   assert.equal(describe(view({ at: 0, expiresAt: 0 }), NOW, 'Чат').text, '«Чат» Кэш: нет связи')
   assert.equal(describe(null, NOW, 'Чат').text, '«Чат» Кэш: нет данных')
@@ -138,7 +138,7 @@ test('по-английски ни в строке, ни в метке нет р
   speak('en')
   t.after(() => speak('ru'))
   const chat = view({ alerts: [] })
-  assert.equal(describe(chat, NOW).text, '▰▰▰▰▱ warming · 42 min · Auto · cache 96%')
+  assert.equal(describe(chat, NOW).text, '■■■■□ warming · 42 min · Auto · cache 96%')
   assert.equal(markOf([chat], NOW).tail, ` · until 12:42`)
   assert.equal(span(83 * MIN), '1 h 23 min')
   for (const change of [{}, { isGuarded: false }, { expiresAt: 0 }, { expiresAt: NOW - 1 }, { at: NOW - 60 * MIN }, { at: NOW - 60 * MIN, expiresAt: NOW - 1 }, { v: 2 }]) {

@@ -70,7 +70,7 @@ const rules = (): { key: Rule; label: string; options: { value: string; label: s
   ] },
   { key: 'smartPings', label: say('«Авто»: пингов за перерыв', 'Auto: pings per break'), options: [1, 2, 3, 4, 5, 6].map(n => ({ value: String(n), label: String(n) })) }
 ]
-const designs = () => [{ value: 'blocks', label: say('Блоки ▰▰▱', 'Blocks ▰▰▱') }, { value: 'line', label: say('Полоса ━━─', 'Bar ━━─') }, { value: 'dots', label: say('Точки ●●○', 'Dots ●●○') }, { value: 'mini', label: say('Без шкалы', 'No scale') }]
+const designs = () => [{ value: 'blocks', label: say('Блоки ■■□', 'Blocks ■■□') }, { value: 'line', label: say('Полоса ━━─', 'Bar ━━─') }, { value: 'dots', label: say('Точки ●●○', 'Dots ●●○') }, { value: 'mini', label: say('Без шкалы', 'No scale') }]
 const palettes = () => [{ value: 'traffic', label: say('Светофор', 'Traffic light') }, { value: 'heat', label: say('Тепло', 'Heat') }, { value: 'calm', label: say('Спокойная', 'Calm') }]
 const shareNames = (): { id: Share; name: string }[] => [{ id: 'read', name: say('Из кэша', 'From cache') }, { id: 'written', name: say('Новое', 'New') }, { id: 'fresh', name: say('Мимо кэша', 'Uncached') }]
 

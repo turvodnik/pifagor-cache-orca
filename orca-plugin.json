@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "pf-orca-cache-warmer",
   "name": "Pifagor Cache",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Shows how long the prompt cache of a Claude chat has left and controls keep-warm. In English and Russian. Needs the Claude Code mod Pifagor Cache Warmer 1.8.0 or later. | Показывает остаток кэша чата Claude и управляет прогревом.",
   "author": { "name": "Pifagor Studio", "url": "https://github.com/turvodnik" },
   "repository": "https://github.com/turvodnik/pifagor-cache-orca",

@@ -19,7 +19,8 @@ export const MODE_NAMES = {
   get timer() { return say('На время', 'Timer') },
   get open() { return say('Без срока', 'No limit') }
 }
-const GLYPHS = { blocks: ['▰', '▱'], line: ['━', '─'], dots: ['●', '○'] }
+// Оба знака пары должны быть из одного шрифта: ▰ и ▱ на macOS из разных, и пустые стояли выше и были крупнее.
+const GLYPHS = { blocks: ['■', '□'], line: ['━', '─'], dots: ['●', '○'] }
 const SHARE_NAMES = {
   get read() { return say('кэш', 'cache') },
   get written() { return say('новое', 'new') },

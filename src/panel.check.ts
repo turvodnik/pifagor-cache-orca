@@ -5,7 +5,7 @@ const at = Date.UTC(2026, 11, 30, 12, 0)
 export const warm: WarmerView = {
   lang: 'ru',
   label: 'Учебный проект', chats: [{ chatId: 'a', label: 'Чат 1' }], selected: 'a', isPinned: false, isTerminal: false, problem: '', mark: false,
-  drawn: { link: 'ok', text: '▰▰▰▰▱ греет · 42 мин · Авто · кэш 96%', tone: 'success', main: '42 мин', share: 0.7, percents: { read: 96, written: 3, fresh: 1 }, next: '12:34', until: '12:42' },
+  drawn: { link: 'ok', text: '■■■■□ греет · 42 мин · Авто · кэш 96%', tone: 'success', main: '42 мин', share: 0.7, percents: { read: 96, written: 3, fresh: 1 }, next: '12:34', until: '12:42' },
   view: {
     mode: 'auto', isOwnMode: false, isGuarded: true, canToggle: true, explain: ['Сам решает, греть или нет, пока вы отошли.'], alerts: [], contextTokens: 412_000, isNextVisible: false,
     pings: [{ at, isHit: true, read: 400_000 }], pingCount: 1,
@@ -20,7 +20,7 @@ export const lost: WarmerView = { ...warm, view: null, mark: true, problem: 'Н�
 export const asleep: WarmerView = { ...lost, problem: 'Орка остановила чат, прогрев остановился вместе с ним.', drawn: { link: 'asleep', text: 'чат спит · кэш до 12:42', tone: 'warning', until: '12:42' } }
 
 export const english: WarmerView = { ...warm, lang: 'en', label: 'Demo', chats: [{ chatId: 'a', label: 'Chat 1' }],
-  drawn: { ...warm.drawn, text: '▰▰▰▰▱ warming · 42 min · Auto · cache 96%', main: '42 min' },
+  drawn: { ...warm.drawn, text: '■■■■□ warming · 42 min · Auto · cache 96%', main: '42 min' },
   view: { ...warm.view!, explain: ['Decides by itself whether to keep warm while you are away.'] } }
 
 export default defineCheck({

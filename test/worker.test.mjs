@@ -463,13 +463,13 @@ test('имя чата видно в строке, только когда чат
   const title = 'Ответь одним словом: пинг'
   const { seen, tick } = stand(t, { 'orca-view:s': view() }, { chats: [chat('c', title)] })
   await settle()
-  assert.match(seen.bars.at(-1).text, /^▰/)
+  assert.match(seen.bars.at(-1).text, /^■/)
   const show = async (...chats) => { seen.chats = chats; seen.time += 31_000; await tick() }
   await show(chat('c', title), chat('d'))
-  assert.match(seen.bars.at(-1).text, /^«Ответь одним…» ▰/)
+  assert.match(seen.bars.at(-1).text, /^«Ответь одним…» ■/)
   assert.match(seen.bars.at(-1).tooltip, /^«Ответь одним словом: пинг»\. /)
   await show(chat('c'), chat('d'))
-  assert.match(seen.bars.at(-1).text, /^▰/)
+  assert.match(seen.bars.at(-1).text, /^■/)
   const long = 'Очень длинное название чата, которое не помещается '
   await show(chat('c', long + '1'), chat('d'))
   const { length } = seen.bars
