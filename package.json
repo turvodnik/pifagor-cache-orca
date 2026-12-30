@@ -1,0 +1,8 @@
+{
+  "name": "pf-orca-cache-warmer",
+  "version": "0.3.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+}

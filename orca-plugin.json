@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 2,
+  "id": "pf-orca-cache-warmer",
+  "name": "Pifagor Cache",
+  "version": "0.3.0",
+  "description": "Shows how long the prompt cache of a Claude chat has left and controls keep-warm. In English and Russian. Needs the Claude Code mod Pifagor Cache Warmer 1.8.0 or later. | Показывает остаток кэша чата Claude и управляет прогревом.",
+  "author": { "name": "Pifagor Studio", "url": "https://github.com/turvodnik" },
+  "repository": "https://github.com/turvodnik/pifagor-cache-orca",
+  "homepage": "https://github.com/turvodnik/pifagor-cache-orca",
+  "license": "MIT",
+  "icon": "docs/images/icon.png",
+  "cover": { "path": "docs/images/cover.png", "alt": "Pifagor Cache: the status line of a chat kept warm, with 42 minutes left" },
+  "execution": "trusted-worker",
+  "engines": { "orca": ">=1.4.300" },
+  "main": "src/worker.mjs",
+  "capabilities": [{ "kind": "workspace:read" }, { "kind": "workspace:write" }, { "kind": "agent:read" }, { "kind": "storage:own" }],
+  "contributes": {
+    "commands": [{ "id": "warmer.open", "title": "Open Pifagor Cache / Открыть Пифагор Кэш" }],
+    "events": [{ "on": "workspace.changed" }, { "on": "agent.status.changed" }],
+    "statusBarItems": [
+      { "id": "warmer", "text": "Cache", "icon": "activity", "alignment": "left", "command": "warmer.open" },
+      { "id": "settings", "icon": "settings", "tooltip": "Keep-warm settings / Настройки прогрева кэша", "alignment": "left", "command": "warmer.open" }
+    ],
+    "panels": [{ "id": "warmer", "title": "Pifagor Cache", "icon": "activity", "ui": "components", "entry": "src/panel.tsx" }]
+  }
+}
